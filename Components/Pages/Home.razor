@@ -1,0 +1,46 @@
+﻿@page "/"
+@rendermode InteractiveServer
+
+<PageTitle>Hola Mundo Interactivo</PageTitle>
+
+<div class="container text-center mt-5">
+    <div class="card shadow-lg p-4" style="max-width: 500px; margin: 0 auto; border-radius: 15px;">
+        <h1 class="text-primary mb-3">Mi Primer Hola Mundo en Blazor</h1>
+        <p class="text-muted">Programacion Web I</p>
+        
+        <hr />
+
+        <div class="mb-3 text-start">
+            <label for="nombreInput" class="form-label fw-bold">Introduce tu nombre:</label>
+            <input id="nombreInput" class="form-control form-control-lg" @bind="nombreUsuario" placeholder="Ej. Yasmin" />
+        </div>
+
+        <button class="btn btn-primary btn-lg w-100" @onclick="GenerarSaludo">
+            ¡Saludar!
+        </button>
+
+        @if (!string.IsNullOrEmpty(mensajeSaludo))
+        {
+            <div class="alert alert-success mt-4 animate__animated animate__fadeIn" role="alert">
+                <h4 class="alert-heading fw-bold">@mensajeSaludo</h4>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private string nombreUsuario = "";
+    private string mensajeSaludo = "";
+
+    private void GenerarSaludo()
+    {
+        if (!string.IsNullOrWhiteSpace(nombreUsuario))
+        {
+            mensajeSaludo = $"¡Hola Mundo! Un saludo para {nombreUsuario}.";
+        }
+        else
+        {
+            mensajeSaludo = "¡Hola Mundo! Bienvenido a mi aplicación web.";
+        }
+    }
+}
